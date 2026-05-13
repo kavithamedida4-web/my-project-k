@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Box Bite - Food Provider Registration</title>
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <!-- Left Side - Brand Info -->
+    <div class="brand-info">
+      <div class="brand-logo">🍱 Box Bite</div>
+      <div class="brand-subtitle">Grow Your Food Business</div>
+      <ul class="features">
+        <li>👥 Reach thousands of food-loving customers</li>
+        <li>📊 Manage your menu and pricing easily</li>
+        <li>💰 Get paid securely every month</li>
+        <li>📈 Track orders and customer feedback</li>
+        <li>🎯 Build your brand with us</li>
+        <li>🔒 Complete seller protection</li>
+      </ul>
+    </div>
+
+    <!-- Right Side - Registration Form -->
+    <div class="form-container">
+      <div class="form-header">
+        <h1 class="form-title">Provider Registration</h1>
+        <p class="form-subtitle">Join our network and reach food-loving customers</p>
+      </div>
+
+      <div id="message-container"></div>
+
+      <form id="provider-register-form">
+        <!-- Business Name & Email -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="business-name">Business Name</label>
+            <input 
+              type="text" 
+              id="business-name" 
+              name="business-name"
+              placeholder="Your Restaurant/Kitchen Name" 
+              required
+            />
+            <div class="field-error" id="business-name-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="business-email">Business Email</label>
+            <input 
+              type="email" 
+              id="business-email" 
+              name="business-email"
+              placeholder="business@example.com" 
+              required
+            />
+            <div class="field-error" id="business-email-error"></div>
+          </div>
+        </div>
+
+        <!-- Phone & Registration Number -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="business-phone">Business Phone</label>
+            <input 
+              type="tel" 
+              id="business-phone" 
+              name="business-phone"
+              placeholder="+1 (555) 987-6543" 
+              required
+            />
+            <div class="field-error" id="business-phone-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="registration-number">Business Registration Number</label>
+            <input 
+              type="text" 
+              id="registration-number" 
+              name="registration-number"
+              placeholder="License/Registration Number" 
+              required
+            />
+            <div class="field-error" id="registration-number-error"></div>
+          </div>
+        </div>
+
+        <!-- Kitchen Location -->
+        <div class="form-group">
+          <label for="kitchen-location">Kitchen/Service Location</label>
+          <textarea 
+            id="kitchen-location" 
+            name="kitchen-location"
+            placeholder="Complete address of your kitchen or service location" 
+            required
+          ></textarea>
+          <div class="field-error" id="kitchen-location-error"></div>
+        </div>
+
+        <!-- Food Specialties -->
+        <div class="form-group">
+          <label>Food Specialties</label>
+          <p style="font-size: 13px; color: var(--text-light); margin-bottom: 10px;">What do you specialize in?</p>
+          <div class="checkbox-grid">
+            <div class="checkbox-group">
+              <input type="checkbox" id="spec-indian" name="specialties" value="Indian" />
+              <label for="spec-indian">🍛 Indian</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="spec-italian" name="specialties" value="Italian" />
+              <label for="spec-italian">🍝 Italian</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="spec-asian" name="specialties" value="Asian" />
+              <label for="spec-asian">🍜 Asian</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="spec-mexican" name="specialties" value="Mexican" />
+              <label for="spec-mexican">🌮 Mexican</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="spec-vegan" name="specialties" value="Vegan" />
+              <label for="spec-vegan">🌱 Vegan</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="spec-desserts" name="specialties" value="Desserts" />
+              <label for="spec-desserts">🍰 Desserts</label>
+            </div>
+          </div>
+          <div class="field-error" id="specialties-error"></div>
+        </div>
+
+        <!-- Hygiene & Certifications -->
+        <div class="form-group">
+          <label>Certifications & Hygiene</label>
+          <div class="checkbox-group">
+            <input type="checkbox" id="hygiene-cert" name="hygiene-cert" required />
+            <label for="hygiene-cert">
+              ✅ I certify that my kitchen meets all food safety and hygiene standards
+            </label>
+          </div>
+          <div class="field-error" id="hygiene-cert-error"></div>
+        </div>
+
+        <!-- Availability -->
+        <div class="form-group">
+          <label for="availability">Operating Days & Hours</label>
+          <input 
+            type="text" 
+            id="availability" 
+            name="availability"
+            placeholder="e.g., Mon-Fri 9AM-9PM, Weekends 10AM-10PM" 
+            required
+          />
+          <div class="field-error" id="availability-error"></div>
+        </div>
+
+        <!-- Contact Person Info -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="owner-name">Owner/Manager Name</label>
+            <input 
+              type="text" 
+              id="owner-name" 
+              name="owner-name"
+              placeholder="Full name" 
+              required
+            />
+            <div class="field-error" id="owner-name-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="owner-phone">Manager Contact Number</label>
+            <input 
+              type="tel" 
+              id="owner-phone" 
+              name="owner-phone"
+              placeholder="Personal contact" 
+              required
+            />
+            <div class="field-error" id="owner-phone-error"></div>
+          </div>
+        </div>
+
+        <!-- Password & Confirm Password -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-toggle">
+              <input 
+                type="password" 
+                id="password" 
+                name="password"
+                placeholder="Min. 8 characters" 
+                required
+              />
+              <button type="button" class="toggle-btn" onclick="togglePassword('password')">👁️</button>
+            </div>
+            <div class="field-error" id="password-error"></div>
+            <small style="color: var(--text-light); font-size: 12px; margin-top: 5px; display: block;">
+              Must contain uppercase, lowercase, number, and special character
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="password-confirm">Confirm Password</label>
+            <div class="password-toggle">
+              <input 
+                type="password" 
+                id="password-confirm" 
+                name="password-confirm"
+                placeholder="Re-enter password" 
+                required
+              />
+              <button type="button" class="toggle-btn" onclick="togglePassword('password-confirm')">👁️</button>
+            </div>
+            <div class="field-error" id="password-confirm-error"></div>
+          </div>
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="terms" name="terms" required />
+          <label for="terms">
+            I agree to the 
+            <a href="#" style="color: var(--primary-color); text-decoration: none;">Provider Agreement</a> and 
+            <a href="#" style="color: var(--primary-color); text-decoration: none;">Privacy Policy</a>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">
+          Start Your Journey
+        </button>
+
+        <!-- Footer Links -->
+        <div class="form-footer">
+          Already registered?
+          <a href="login.html">Sign in here</a>
+        </div>
+
+        <div class="form-footer auth-link">
+          Looking to order food?
+          <a href="customer-register.html">Register as a customer</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/form-validation.js"></script>
+  <script>
+    // Provider registration form handler
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('provider-register-form');
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const formData = {
+          businessName: document.getElementById('business-name').value.trim(),
+          businessEmail: document.getElementById('business-email').value.trim(),
+          businessPhone: document.getElementById('business-phone').value.trim(),
+          registrationNumber: document.getElementById('registration-number').value.trim(),
+          kitchenLocation: document.getElementById('kitchen-location').value.trim(),
+          specialties: Array.from(document.querySelectorAll('input[name="specialties"]:checked'))
+            .map(cb => cb.value),
+          hygieneCert: document.getElementById('hygiene-cert').checked,
+          availability: document.getElementById('availability').value.trim(),
+          ownerName: document.getElementById('owner-name').value.trim(),
+          ownerPhone: document.getElementById('owner-phone').value.trim(),
+          password: document.getElementById('password').value,
+          passwordConfirm: document.getElementById('password-confirm').value,
+          terms: document.getElementById('terms').checked
+        };
+
+        const messageContainer = document.getElementById('message-container');
+        messageContainer.innerHTML = '';
+
+        // Validate all fields
+        const errors = validateProviderRegistration(formData);
+        
+        if (Object.keys(errors).length > 0) {
+          Object.entries(errors).forEach(([field, error]) => {
+            showFieldError(field, error);
+          });
+          return;
+        }
+
+        // Show loading
+        const submitBtn = form.querySelector('.btn-primary');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="loading"></span> Creating account...';
+
+        try {
+          const response = await fetch('http://localhost:5000/api/auth/register', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              businessName: formData.businessName,
+              businessEmail: formData.businessEmail,
+              businessPhone: formData.businessPhone,
+              registrationNumber: formData.registrationNumber,
+              kitchenLocation: formData.kitchenLocation,
+              specialties: formData.specialties,
+              hygieneCert: formData.hygieneCert,
+              availability: formData.availability,
+              ownerName: formData.ownerName,
+              ownerPhone: formData.ownerPhone,
+              password: formData.password,
+              role: 'provider'
+            })
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            showMessage('Account created successfully! Redirecting to login...', 'success');
+            setTimeout(() => {
+              window.location.href = 'login.html';
+            }, 2000);
+          } else {
+            showMessage(data.message || 'Registration failed. Please try again.', 'error');
+          }
+        } catch (error) {
+          console.error('Registration error:', error);
+          showMessage('Connection error. Please check your internet and try again.', 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        }
+      });
+    });
+
+    function validateProviderRegistration(data) {
+      const errors = {};
+
+      // Business name validation
+      if (!data.businessName || data.businessName.length < 3) {
+        errors['business-name'] = 'Business name must be at least 3 characters';
+      }
+
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!data.businessEmail || !emailRegex.test(data.businessEmail)) {
+        errors['business-email'] = 'Please enter a valid email address';
+      }
+
+      // Phone validation
+      const phoneRegex = /^[\d\s\-\+\(\)]{10,}$/;
+      if (!data.businessPhone || !phoneRegex.test(data.businessPhone)) {
+        errors['business-phone'] = 'Please enter a valid phone number';
+      }
+
+      if (!data.ownerPhone || !phoneRegex.test(data.ownerPhone)) {
+        errors['owner-phone'] = 'Please enter a valid phone number';
+      }
+
+      // Registration number
+      if (!data.registrationNumber || data.registrationNumber.length < 3) {
+        errors['registration-number'] = 'Please provide a valid registration number';
+      }
+
+      // Kitchen location
+      if (!data.kitchenLocation || data.kitchenLocation.length < 10) {
+        errors['kitchen-location'] = 'Please provide a complete kitchen address';
+      }
+
+      // Specialties
+      if (data.specialties.length === 0) {
+        errors.specialties = 'Please select at least one specialty';
+      }
+
+      // Owner name
+      if (!data.ownerName || data.ownerName.length < 3) {
+        errors['owner-name'] = 'Please provide owner/manager name';
+      }
+
+      // Hygiene cert
+      if (!data.hygieneCert) {
+        errors['hygiene-cert'] = 'You must confirm hygiene standards';
+      }
+
+      // Availability
+      if (!data.availability || data.availability.length < 5) {
+        errors.availability = 'Please provide your operating hours';
+      }
+
+      // Password validation
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+      if (!data.password || !passwordRegex.test(data.password)) {
+        errors.password = 'Password must be 8+ chars with uppercase, lowercase, number, and special char';
+      }
+
+      // Password confirmation
+      if (data.password !== data.passwordConfirm) {
+        errors['password-confirm'] = 'Passwords do not match';
+      }
+
+      // Terms
+      if (!data.terms) {
+        errors.terms = 'You must agree to the terms';
+      }
+
+      return errors;
+    }
+
+    function togglePassword(fieldId) {
+      const input = document.getElementById(fieldId);
+      const btn = input.parentElement.querySelector('.toggle-btn');
+
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    function showMessage(message, type) {
+      const container = document.getElementById('message-container');
+      container.innerHTML = `<div class="alert ${type}">${message}</div>`;
+    }
+
+    function showFieldError(fieldName, errorMessage) {
+      const field = document.getElementById(fieldName);
+      const errorElement = document.getElementById(fieldName + '-error');
+      if (field) field.classList.add('error');
+      if (errorElement) {
+        errorElement.textContent = errorMessage;
+        errorElement.classList.add('show');
+      }
+    }
+
+    function clearFieldError(fieldName) {
+      const field = document.getElementById(fieldName);
+      const errorElement = document.getElementById(fieldName + '-error');
+      if (field) field.classList.remove('error');
+      if (errorElement) {
+        errorElement.textContent = '';
+        errorElement.classList.remove('show');
+      }
+    }
+
+    // Clear errors on input
+    document.querySelectorAll('input, textarea').forEach(el => {
+      el.addEventListener('input', function() {
+        clearFieldError(this.id);
+      });
+    });
+  </script>
+</body>
+</html>

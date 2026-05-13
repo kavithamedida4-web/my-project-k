@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Box Bite - About Us - Learn about our founder and mission">
+    <meta name="keywords" content="about us, founder, food subscription, healthy meals, Medida Kavitha">
+    <meta name="author" content="Medida Kavitha">
+    <title>About Us - Box Bite</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .about-hero {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .founder-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            margin: 3rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .founder-image {
+            aspect-ratio: 2/3;
+            overflow: hidden;
+            display: block;
+        }
+
+        .founder-info {
+            padding: 2rem;
+        }
+
+        .founder-info h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .founder-title {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .founder-info p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .responsibilities {
+            background: var(--light-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .responsibilities h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+        }
+
+        .responsibility-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .responsibility-item {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--primary-color);
+            transition: all var(--transition-base);
+        }
+
+        .responsibility-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .responsibility-item i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .responsibility-item h4 {
+            color: var(--text-dark);
+            margin: 0.5rem 0;
+        }
+
+        .responsibility-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .mission-values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .value-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .value-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .value-card h3 {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .value-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .gallery-image-item {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            height: 300px;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            cursor: pointer;
+        }
+
+        .gallery-image-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .gallery-image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: var(--gradient-primary);
+            margin: 3rem 0;
+            border-radius: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .founder-card {
+                grid-template-columns: 1fr;
+            }
+
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+
+            .founder-info {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i> Box Bite
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="menu.html" class="nav-link">Menu</a></li>
+                    <li><a href="benefits.html" class="nav-link">Benefits</a></li>
+                    <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="about.html" class="nav-link active">About</a></li>
+                    <li><a href="chat.html" class="nav-link">Chat</a></li>
+                    <li><a href="subscribe.html" class="nav-link">Subscribe</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>About Us</h1>
+            <p>Learn more about our mission, values, and the team behind the meals</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="about">
+        <div class="container">
+            <!-- Founder Section -->
+            <div class="founder-card">
+                <div class="founder-image">
+                    <img src="images/avatars/WhatsApp Image 2026-03-03 at 11.37.50 AM.jpeg" alt="Medida Kavitha - Founder of Box Bite" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                </div>
+                <div class="founder-info">
+                    <h2>Medida Kavitha</h2>
+                    <p class="founder-title">Founder & Creator of Box Bite</p>
+                    <p>
+                        Medida Kavitha is the visionary founder of Box Bite, a modern food subscription service dedicated to delivering fresh, hygienic, and home-made meals to customers who value quality and convenience. With a passion for healthy eating and sustainable food practices, Medida established Box Bite to offer customers a reliable alternative to restaurant food and unhealthy meal options.
+                    </p>
+                    <p>
+                        Box Bite was created with a simple mission: to make nutritious, customized meals accessible to busy professionals, families, and health-conscious individuals who don't have the time or energy to cook daily. Each meal is prepared with care, quality ingredients, and strict hygiene standards.
+                    </p>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Mission & Values -->
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="color: var(--text-dark); font-size: 2.5rem; margin-bottom: 1rem;">Our Mission & Values</h2>
+                <p style="color: var(--text-light); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+                    We are committed to delivering excellence in every aspect of our service.
+                </p>
+            </div>
+
+            <div class="mission-values">
+                <div class="value-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Quality First</h3>
+                    <p>We prioritize the quality of every meal, using fresh ingredients and proven recipes to ensure customer satisfaction and health.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Hygiene & Safety</h3>
+                    <p>Food safety and hygiene are paramount. All meals are prepared in clean facilities following strict health and sanitation guidelines.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Customization</h3>
+                    <p>We understand that every customer has unique dietary needs. Box Bite allows full menu customization per month.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-smile"></i>
+                    <h3>Customer Focus</h3>
+                    <p>Customer satisfaction is our priority. We listen to feedback and continuously improve our services and meal options.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Healthy Eating</h3>
+                    <p>We design nutritionally balanced menus that promote health and wellness without compromising on taste.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Reliability</h3>
+                    <p>Consistent, on-time delivery with responsive customer support and easy communication channels.</p>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Responsibilities Section -->
+            <div class="responsibilities">
+                <h3><i class="fas fa-tasks"></i> Medida Kavitha's Key Responsibilities</h3>
+                <div class="responsibility-list">
+                    <div class="responsibility-item">
+                        <i class="fas fa-utensils"></i>
+                        <h4>Menu Planning & Design</h4>
+                        <p>Develops healthy, balanced, and diverse monthly menus that cater to different dietary preferences and nutritional requirements.</p>
+                    </div>
+                    <div class="responsibility-item">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>Quality Assurance</h4>
+                        <p>Ensures all ingredients are fresh, sourced from trusted suppliers, and that every meal meets our high-quality standards.</p>
+                    </div>
+                    <div class="responsibility-item">
+                        <i class="fas fa-hospital"></i>
+                        <h4>Hygiene Management</h4>
+                        <p>Maintains strict food safety protocols, kitchen sanitation, and staff hygiene practices to ensure customer trust and health.</p>
+                    </div>
+                    <div class="responsibility-item">
+                        <i class="fas fa-users"></i>
+                        <h4>Customer Preferences</h4>
+                        <p>Manages customer dietary requirements, allergies, preferences, and ensures customization requests are properly executed.</p>
+                    </div>
+                    <div class="responsibility-item">
+                        <i class="fas fa-credit-card"></i>
+                        <h4>Subscription Management</h4>
+                        <p>Handles monthly subscription plans, payment processing, billing cycles, and ensures seamless transactions for all customers.</p>
+                    </div>
+                    <div class="responsibility-item">
+                        <i class="fas fa-truck"></i>
+                        <h4>Daily Coordination</h4>
+                        <p>Oversees food preparation, packaging, and delivery logistics to ensure meals reach customers fresh and on schedule.</p>
+                    </div>
+                    <div class="responsibility-item">
+                        <i class="fas fa-star"></i>
+                        <h4>Customer Satisfaction</h4>
+                        <p>Maintains high satisfaction levels by addressing customer concerns, gathering feedback, and continuously improving services.</p>
+                    </div>
+                    <div class="responsibility-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Business Growth</h4>
+                        <p>Manages business strategy, marketing, customer acquisition, and expansion while maintaining service quality.</p>
+                    </div>
+                    <div class="responsibility-item">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <h4>Empowering Food Providers</h4>
+                        <p>Creates opportunities for home cooks and small food businesses, encouraging collaboration and supporting their growth through the platform.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Why Choose Box Bite -->
+            <div style="text-align: center; margin: 3rem 0;">
+                <h2 style="color: var(--text-dark); font-size: 2.5rem; margin-bottom: 2rem;">Why Choose Box Bite?</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div style="padding: 2rem; background: var(--light-bg); border-radius: var(--radius-lg);">
+                        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">
+                            <i class="fas fa-home"></i> Home-Made Quality
+                        </h3>
+                        <p style="color: var(--text-light);">Every meal is prepared with the same care and quality as home-cooked food, using fresh ingredients and traditional recipes.</p>
+                    </div>
+                    <div style="padding: 2rem; background: var(--light-bg); border-radius: var(--radius-lg);">
+                        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">
+                            <i class="fas fa-lock"></i> Trusted & Verified
+                        </h3>
+                        <p style="color: var(--text-light);">Medida Kavitha personally oversees every aspect of the business, ensuring transparency, reliability, and customer trust.</p>
+                    </div>
+                    <div style="padding: 2rem; background: var(--light-bg); border-radius: var(--radius-lg);">
+                        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">
+                            <i class="fas fa-edit"></i> Fully Customizable
+                        </h3>
+                        <p style="color: var(--text-light);">Choose exactly what you want to eat each month. No rigid plans - complete flexibility and personalization.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Images Gallery -->
+            <div class="section-divider"></div>
+            <h2 style="text-align: center; color: var(--text-dark); margin: 3rem 0 2rem 0;">Our Selection of Fresh Meals</h2>
+            <div class="image-gallery" id="foodGallery">
+                <!-- Images will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Box Bite</h3>
+                    <p>Fresh, hygienic, homemade meals at your doorstep. Customize your monthly menu and enjoy delicious food without the cooking stress.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Policies</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#refund">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Box Bite. All rights reserved. Made with <i class="fas fa-heart"></i> by Medida Kavitha</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script>
+        // Load random food images in gallery
+        const foodImages = [
+            'https://images.unsplash.com/photo-1585567521498-2c2e1360e0fb?w=500&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1563552132-cb272f2f9a0d?w=500&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1585612280159-5a5f04d2a48f?w=500&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=500&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1606787620884-fdf855310583?w=500&h=400&fit=crop'
+        ];
+
+        function loadRandomFoodImages() {
+            const gallery = document.getElementById('foodGallery');
+            const shuffled = [...foodImages].sort(() => Math.random() - 0.5);
+            
+            shuffled.forEach(image => {
+                const div = document.createElement('div');
+                div.className = 'gallery-image-item';
+                div.innerHTML = `<img src="${image}" alt="Fresh meal from Box Bite" loading="lazy">`;
+                gallery.appendChild(div);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', loadRandomFoodImages);
+    </script>
+</body>
+</html>

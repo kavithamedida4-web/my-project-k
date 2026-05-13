@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Box Bite - Customer Registration</title>
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <!-- Left Side - Brand Info -->
+    <div class="brand-info">
+      <div class="brand-logo">🍱 Box Bite</div>
+      <div class="brand-subtitle">Join Our Growing Family</div>
+      <ul class="features">
+        <li>🍽️ Access curated monthly meal plans</li>
+        <li>🎨 Customize your food preferences</li>
+        <li>💳 Secure payment methods</li>
+        <li>📦 Track your deliveries in real-time</li>
+        <li>⭐ Rate and review meals</li>
+        <li>🎁 Exclusive member rewards</li>
+      </ul>
+    </div>
+
+    <!-- Right Side - Registration Form -->
+    <div class="form-container">
+      <div class="form-header">
+        <h1 class="form-title">Create Your Account</h1>
+        <p class="form-subtitle">Join as a customer to discover amazing food</p>
+      </div>
+
+      <div id="message-container"></div>
+
+      <form id="customer-register-form">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input 
+            type="text" 
+            id="fullname" 
+            name="fullname"
+            placeholder="John Doe" 
+            required
+          />
+          <div class="field-error" id="fullname-error"></div>
+        </div>
+
+        <!-- Email & Phone -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email"
+              placeholder="your.email@example.com" 
+              required
+            />
+            <div class="field-error" id="email-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              name="phone"
+              placeholder="+1 (555) 123-4567" 
+              required
+            />
+            <div class="field-error" id="phone-error"></div>
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group">
+          <label for="address">Delivery Address</label>
+          <textarea 
+            id="address" 
+            name="address"
+            placeholder="Street address, city, state, ZIP code" 
+            required
+          ></textarea>
+          <div class="field-error" id="address-error"></div>
+        </div>
+
+        <!-- Food Preferences -->
+        <div class="form-group">
+          <label>Food Preferences</label>
+          <p style="font-size: 13px; color: var(--text-light); margin-bottom: 10px;">Select all that apply:</p>
+          <div class="checkbox-grid">
+            <div class="checkbox-group">
+              <input type="checkbox" id="pref-vegetarian" name="preferences" value="vegetarian" />
+              <label for="pref-vegetarian">🥬 Vegetarian</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="pref-vegan" name="preferences" value="vegan" />
+              <label for="pref-vegan">🌱 Vegan</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="pref-glutenfree" name="preferences" value="gluten-free" />
+              <label for="pref-glutenfree">🌾 Gluten Free</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="pref-keto" name="preferences" value="keto" />
+              <label for="pref-keto">🥩 Keto</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="pref-organic" name="preferences" value="organic" />
+              <label for="pref-organic">🌿 Organic</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="pref-lowcal" name="preferences" value="low-calorie" />
+              <label for="pref-lowcal">💪 Low Calorie</label>
+            </div>
+          </div>
+          <div class="field-error" id="preferences-error"></div>
+        </div>
+
+        <!-- Password & Confirm Password -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-toggle">
+              <input 
+                type="password" 
+                id="password" 
+                name="password"
+                placeholder="Min. 8 characters" 
+                required
+              />
+              <button type="button" class="toggle-btn" onclick="togglePassword('password')">👁️</button>
+            </div>
+            <div class="field-error" id="password-error"></div>
+            <small style="color: var(--text-light); font-size: 12px; margin-top: 5px; display: block;">
+              Must contain uppercase, lowercase, number, and special character
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="password-confirm">Confirm Password</label>
+            <div class="password-toggle">
+              <input 
+                type="password" 
+                id="password-confirm" 
+                name="password-confirm"
+                placeholder="Re-enter password" 
+                required
+              />
+              <button type="button" class="toggle-btn" onclick="togglePassword('password-confirm')">👁️</button>
+            </div>
+            <div class="field-error" id="password-confirm-error"></div>
+          </div>
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="terms" name="terms" required />
+          <label for="terms">
+            I agree to the 
+            <a href="#" style="color: var(--primary-color); text-decoration: none;">Terms of Service</a> and 
+            <a href="#" style="color: var(--primary-color); text-decoration: none;">Privacy Policy</a>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">
+          Create Account
+        </button>
+
+        <!-- Footer Links -->
+        <div class="form-footer">
+          Already have an account?
+          <a href="login.html">Sign in here</a>
+        </div>
+
+        <div class="form-footer auth-link">
+          Looking to provide food?
+          <a href="provider-register.html">Register as a provider</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/form-validation.js"></script>
+  <script>
+    // Customer registration form handler
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('customer-register-form');
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const formData = {
+          fullname: document.getElementById('fullname').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          address: document.getElementById('address').value.trim(),
+          preferences: Array.from(document.querySelectorAll('input[name="preferences"]:checked'))
+            .map(cb => cb.value),
+          password: document.getElementById('password').value,
+          passwordConfirm: document.getElementById('password-confirm').value,
+          terms: document.getElementById('terms').checked
+        };
+
+        const messageContainer = document.getElementById('message-container');
+        messageContainer.innerHTML = '';
+
+        // Validate all fields
+        const errors = validateCustomerRegistration(formData);
+        
+        if (Object.keys(errors).length > 0) {
+          Object.entries(errors).forEach(([field, error]) => {
+            showFieldError(field, error);
+          });
+          return;
+        }
+
+        // Show loading
+        const submitBtn = form.querySelector('.btn-primary');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="loading"></span> Creating account...';
+
+        try {
+          const response = await fetch('http://localhost:5000/api/auth/register', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              fullname: formData.fullname,
+              email: formData.email,
+              phone: formData.phone,
+              address: formData.address,
+              preferences: formData.preferences,
+              password: formData.password,
+              role: 'customer'
+            })
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            showMessage('Account created successfully! Redirecting to login...', 'success');
+            setTimeout(() => {
+              window.location.href = 'login.html';
+            }, 2000);
+          } else {
+            showMessage(data.message || 'Registration failed. Please try again.', 'error');
+          }
+        } catch (error) {
+          console.error('Registration error:', error);
+          showMessage('Connection error. Please check your internet and try again.', 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        }
+      });
+    });
+
+    function validateCustomerRegistration(data) {
+      const errors = {};
+
+      // Name validation
+      if (!data.fullname || data.fullname.length < 3) {
+        errors.fullname = 'Name must be at least 3 characters';
+      }
+
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!data.email || !emailRegex.test(data.email)) {
+        errors.email = 'Please enter a valid email address';
+      }
+
+      // Phone validation
+      const phoneRegex = /^[\d\s\-\+\(\)]{10,}$/;
+      if (!data.phone || !phoneRegex.test(data.phone)) {
+        errors.phone = 'Please enter a valid phone number';
+      }
+
+      // Address validation
+      if (!data.address || data.address.length < 10) {
+        errors.address = 'Please enter a complete address';
+      }
+
+      // Password validation
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+      if (!data.password || !passwordRegex.test(data.password)) {
+        errors.password = 'Password must be 8+ chars with uppercase, lowercase, number, and special char';
+      }
+
+      // Password confirmation
+      if (data.password !== data.passwordConfirm) {
+        errors['password-confirm'] = 'Passwords do not match';
+      }
+
+      // Terms
+      if (!data.terms) {
+        errors.terms = 'You must agree to the terms';
+      }
+
+      return errors;
+    }
+
+    function togglePassword(fieldId) {
+      const input = document.getElementById(fieldId);
+      const btn = input.parentElement.querySelector('.toggle-btn');
+
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    function showMessage(message, type) {
+      const container = document.getElementById('message-container');
+      container.innerHTML = `<div class="alert ${type}">${message}</div>`;
+    }
+
+    function showFieldError(fieldName, errorMessage) {
+      const field = document.getElementById(fieldName);
+      const errorElement = document.getElementById(fieldName + '-error');
+      if (field) field.classList.add('error');
+      if (errorElement) {
+        errorElement.textContent = errorMessage;
+        errorElement.classList.add('show');
+      }
+    }
+
+    function clearFieldError(fieldName) {
+      const field = document.getElementById(fieldName);
+      const errorElement = document.getElementById(fieldName + '-error');
+      if (field) field.classList.remove('error');
+      if (errorElement) {
+        errorElement.textContent = '';
+        errorElement.classList.remove('show');
+      }
+    }
+
+    // Clear errors on input
+    document.querySelectorAll('input, textarea').forEach(el => {
+      el.addEventListener('input', function() {
+        clearFieldError(this.id);
+      });
+    });
+  </script>
+</body>
+</html>

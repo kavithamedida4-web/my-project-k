@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Box Bite - Secure Login</title>
+  <link rel="stylesheet" href="css/auth.css">
+  
+</head>
+<body>
+  <div class="auth-container">
+    <!-- Left Side - Brand Info -->
+    <div class="brand-info">
+      <div class="brand-logo">🍱 Box Bite</div>
+      <div class="brand-subtitle">Premium Food Delivery Subscription</div>
+      <!-- <ul class="features">
+        <li>Fresh, customized meals delivered monthly</li>
+        <li>Connect with reliable food providers</li>
+        <li>Secure payments & subscription management</li>
+        <li>24/7 customer support available</li>
+        <li>Real-time order tracking</li>
+      </ul> -->
+    </div>
+
+    <!-- Right Side - Login Form -->
+    <div class="form-container">
+      <div class="form-header">
+        <h1 class="form-title">LOGIN</h1>
+        <p class="form-subtitle">Sign in to your Box Bite account</p>
+      </div>
+
+      <div id="message-container"></div>
+
+      <form id="login-form">
+        <!-- Role Selection -->
+        <div class="role-toggle">
+          <button type="button" class="role-btn active" data-role="customer">
+            🧑‍🍳 Customer
+          </button>
+          <button type="button" class="role-btn" data-role="provider">
+            👨‍💼 Food Provider
+          </button>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email"
+            placeholder="your.email@example.com" 
+            required
+          />
+          <div class="field-error" id="email-error"></div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-toggle">
+            <input 
+              type="password" 
+              id="password" 
+              name="password"
+              placeholder="Enter your secure password" 
+              required
+            />
+            <button type="button" class="toggle-btn" onclick="togglePassword()">👁️</button>
+          </div>
+          <div class="field-error" id="password-error"></div>
+        </div>
+
+        <!-- Remember Me -->
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="remember" name="remember" />
+          <label for="remember">Remember me for 30 days</label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">
+          Sign In
+        </button>
+
+        <!-- Footer Links -->
+        <div class="form-footer">
+          Don't have an account?
+          <a href="customer-register.html">Register as Customer</a>
+          <span style="opacity: 0.5;">•</span>
+          <a href="provider-register.html">Register as Provider</a>
+        </div>
+
+        <div class="form-footer auth-link">
+          Forgot your password? 
+          <a href="#forgot-password">Reset here</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/form-validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Initialize login form
+    document.addEventListener('DOMContentLoaded', function() {
+      const loginForm = document.getElementById('login-form');
+      const roleButtons = document.querySelectorAll('.role-btn');
+      let currentRole = 'customer';
+
+      // Role toggle
+      roleButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          roleButtons.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          currentRole = this.dataset.role;
+        });
+      });
+
+      // Login form submission
+      loginForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const rememberMe = document.getElementById('remember').checked;
+        const messageContainer = document.getElementById('message-container');
+
+        // Clear previous messages
+        messageContainer.innerHTML = '';
+
+        // Validate inputs
+        const emailError = validateEmail(email);
+        const passwordError = validatePassword(password);
+
+        if (emailError || passwordError) {
+          if (emailError) showFieldError('email', emailError);
+          if (passwordError) showFieldError('password', passwordError);
+          return;
+        }
+
+        // Show loading state
+        const submitBtn = loginForm.querySelector('.btn-primary');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="loading"></span> Signing in...';
+
+        try {
+          const response = await fetch('http://localhost:5000/api/auth/login', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              email,
+              password,
+              role: currentRole,
+              rememberMe
+            })
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            // Store token
+            localStorage.setItem('authToken', data.token);
+            localStorage.setItem('userRole', data.role);
+            localStorage.setItem('userId', data.userId);
+
+            // Show success message
+            showMessage('Login successful! Redirecting...', 'success');
+            
+            // Redirect to home page
+            setTimeout(() => {
+              window.location.href = 'index.html';
+            }, 1500);
+          } else {
+            showMessage(data.message || 'Login failed. Please try again.', 'error');
+          }
+        } catch (error) {
+          console.error('Login error:', error);
+          showMessage('Connection error. Please check your internet and try again.', 'error');
+        } finally {
+          // submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        }
+      });
+    });
+
+    function togglePassword() {
+      const passwordInput = document.getElementById('password');
+      const toggleBtn = document.querySelector('.toggle-btn');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleBtn.textContent = '🙈';
+      } else {
+        passwordInput.type = 'password';
+        toggleBtn.textContent = '👁️';
+      }
+    }
+
+    function showMessage(message, type) {
+      const container = document.getElementById('message-container');
+      container.innerHTML = `<div class="alert ${type}">${message}</div>`;
+    }
+
+    function showFieldError(fieldName, errorMessage) {
+      const field = document.getElementById(fieldName);
+      const errorElement = document.getElementById(fieldName + '-error');
+      field.classList.add('error');
+      errorElement.textContent = errorMessage;
+      errorElement.classList.add('show');
+    }
+
+    function clearFieldError(fieldName) {
+      const field = document.getElementById(fieldName);
+      const errorElement = document.getElementById(fieldName + '-error');
+      field.classList.remove('error');
+      errorElement.textContent = '';
+      errorElement.classList.remove('show');
+    }
+
+    // Clear errors on input
+    document.getElementById('email').addEventListener('input', function() {
+      clearFieldError('email');
+    });
+
+    document.getElementById('password').addEventListener('input', function() {
+      clearFieldError('password');
+    });
+  </script>
+</body>
+</html>

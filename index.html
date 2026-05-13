@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Box Bite - Fresh, hygienic, homemade meals delivered to your door. Customize your monthly menu and subscribe today!">
+    <meta name="keywords" content="food delivery, meal subscription, fresh food, homemade meals, meal plans, Box Bite">
+    <meta name="author" content="Medida Kavitha">
+    <title>Box Bite - Fresh Homemade Meals Subscription Service</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i> Box Bite
+                </div>
+                <div class="header-profile" id="header-profile"></div>
+                <ul class="nav-menu">
+                    <li class="account-item">
+                        <a href="login.html" id="login-link" class="nav-link">Login</a>
+                    </li>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="menu.html" class="nav-link">Menu</a></li>
+                    <li><a href="benefits.html" class="nav-link">Benefits</a></li>
+                    <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="chat.html" class="nav-link">Chat</a></li>
+                    <li><a href="subscribe.html" class="nav-link">Subscribe</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button class="theme-toggle" id="themeToggle" title="Toggle da rk/light mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to <span class="gradient-text">Box Bite</span></h1>
+            <p class="hero-subtitle">Fresh, Hygienic, Homemade Meals Delivered to Your Door</p>
+            <p class="hero-description">Customize your monthly menu with delicious, home-cooked meals prepared with love. Choose what you love, subscribe for a month, and enjoy fresh food without the cooking stress!</p>
+            <div class="cta-buttons">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="menu.html" class="btn btn-primary">Explore Menu</a>
+                <a href="subscribe.html" class="btn btn-secondary">Subscribe Now</a>
+            </div>
+        </div>
+        <div class="hero-animation">
+            <div class="floating-food"></div>
+            <div class="floating-food"></div>
+            <div class="floating-food"></div>
+        </div>
+    </section>
+
+    <!-- Providers Showcase -->
+    <section class="providers" style="padding:40px 0; background:linear-gradient(180deg, #fff, #FFF8F2);">
+        <div class="container">
+            <h2 style="margin-bottom:16px;">Meet Our Providers</h2>
+            <p style="margin-bottom:20px; color:var(--text-light);">Chat directly with our home cooks and place orders.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:18px;">
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <img src="images/avatars/kavitha.svg" alt="Kavitha" style="width:64px;height:64px;border-radius:12px;object-fit:cover">
+                    <div>
+                      <div style="font-weight:700">Kavitha</div>
+                    <a href="chat.html"><button  class="btn btn-secondary provider-chat-btn" data-name="Kavitha">Chat</button></a>    
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <img src="images/avatars/kalyani.svg" alt="Kalyani" style="width:64px;height:64px;border-radius:12px;object-fit:cover">
+                    <div>
+                        <div style="font-weight:700">Kalyani</div>
+                      <a href="chat.html"><button class="btn btn-secondary provider-chat-btn" data-name="Kalyani">Chat</button></a>  
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <img src="images/avatars/nivedita.svg" alt="Nivedita" style="width:64px;height:64px;border-radius:12px;object-fit:cover">
+                    <div>
+                        <div style="font-weight:700">Nivedita</div>
+                        <a href="chat.html"><button class="btn btn-secondary provider-chat-btn" data-name="Nivedita">Chat</button></a>
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <img src="images/avatars/anitha.svg" alt="Anitha" style="width:64px;height:64px;border-radius:12px;object-fit:cover">
+                    <div>
+                        <div style="font-weight:700">Anitha</div>
+                        <a href="chat.html"><button class="btn btn-secondary provider-chat-btn" data-name="Anitha">Chat</button></a>
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <img src="images/avatars/sneha.svg" alt="Sneha" style="width:64px;height:64px;border-radius:12px;object-fit:cover">
+                    <div>
+                        <div style="font-weight:700">Sneha</div>
+                        <a href="chat.html"><button class="btn btn-secondary provider-chat-btn" data-name="Sneha">Chat</button>
+                    </div></a>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <img src="images/avatars/navya.svg" alt="Navya" style="width:64px;height:64px;border-radius:12px;object-fit:cover">
+                    <div>
+                        <div style="font-weight:700">Navya</div>
+                        <a href="chat.html"><button class="btn btn-secondary provider-chat-btn" data-name="Navya">Chat</button></a>
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <img src="images/avatars/neelima.svg" alt="Neelima" style="width:64px;height:64px;border-radius:12px;object-fit:cover">
+                    <div>
+                        <div style="font-weight:700">Neelima</div>
+                       <a href="chat.html"> <button class="btn btn-secondary provider-chat-btn" data-name="Neelima">Chat</button></a>
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <img src="images/avatars/sai.svg" alt="Sai" style="width:64px;height:64px;border-radius:12px;object-fit:cover">
+                    <div>
+                        <div style="font-weight:700">Sai</div>
+                        <a href="chat.html"><button class="btn btn-secondary provider-chat-btn" data-name="Sai">Chat</button></a>
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <img src="images/avatars/krishnaveni.svg" alt="Krishnaveni" style="width:64px;height:64px;border-radius:12px;object-fit:cover">
+                    <div>
+                        <div style="font-weight:700">Krishnaveni</div>
+                        <a href="chat.html"><button class="btn btn-secondary provider-chat-btn" data-name="Krishnaveni">Chat</button></a>
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <img src="images/avatars/vasantha.svg" alt="Vasantha" style="width:64px;height:64px;border-radius:12px;object-fit:cover">
+                    <div>
+                        <div style="font-weight:700">Vasantha</div>
+                      <a href="chat.html"><button class="btn btn-secondary provider-chat-btn" data-name="Vasantha">Chat</button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Box Bite</h3>
+                    <p>Fresh, hygienic, homemade meals at your doorstep. Customize your monthly menu and enjoy delicious food without the cooking stress.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Policies</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#refund">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="footer-social">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Box Bite. All rights reserved. Made with <i class="fas fa-heart"></i> by Medida Kavitha</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Chat Box Widget -->
+    <div id="floatingChatBox" class="floating-chat-box" style="display: none;">
+        <div class="chat-box-header">
+            <div class="chat-box-info">
+                <div class="chat-box-avatar" id="floatingChatAvatar"><i class="fas fa-user"></i></div>
+                <h4 id="floatingChatTitle">Chat</h4>
+            </div>
+            <button class="chat-box-close" id="floatingChatClose">&times;</button>
+        </div>
+        <div class="chat-box-messages" id="floatingChatMessages">
+            <div class="empty-chat">
+                <i class="fas fa-comments"></i>
+                <p>Send a message to start chatting</p>
+            </div>
+        </div>
+        <div class="chat-box-input">
+            <input type="text" id="floatingChatInput" placeholder="Type your message...">
+            <button id="floatingChatSendBtn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>
